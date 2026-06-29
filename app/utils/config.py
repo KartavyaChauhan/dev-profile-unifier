@@ -18,6 +18,11 @@ class Settings(BaseSettings):
 	stackoverflow_api_max_retries: int = 3
 	stackoverflow_api_backoff_seconds: float = 0.5
 	stackoverflow_activity_page_size: int = 20
+	devto_base_url: str = "https://dev.to/api"
+	devto_api_timeout_seconds: float = 10.0
+	devto_api_max_retries: int = 3
+	devto_api_backoff_seconds: float = 0.5
+	devto_articles_page_size: int = 30
 	gemini_api_key: str = ""
 	supabase_url: str = ""
 	supabase_key: str = ""

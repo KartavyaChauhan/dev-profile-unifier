@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from app.github.client import GitHubClient
 from app.github.mapper import GitHubMapper
+from app.devto.client import DevToClient
+from app.devto.mapper import DevToMapper
 from app.ingestion.orchestrator import IngestionOrchestrator, SessionFactory
 from app.ingestion.providers import ProviderPipeline
 from app.ingestion.repository import IngestionRepository
@@ -17,6 +19,7 @@ def default_provider_pipelines() -> list[ProviderPipeline]:
 	return [
 		ProviderPipeline(client=GitHubClient(), mapper=GitHubMapper()),
 		ProviderPipeline(client=StackOverflowClient(), mapper=StackOverflowMapper()),
+		ProviderPipeline(client=DevToClient(), mapper=DevToMapper()),
 	]
 
 

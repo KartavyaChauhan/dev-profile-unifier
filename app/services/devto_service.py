@@ -1,3 +1,6 @@
-"""Dev.to data fetching service."""
+"""Compatibility imports for the Dev.to ingestion layer."""
 
-# TODO: Implement Dev.to API client and normalization.
+from app.devto.client import DevToClient
+from app.devto.service import DevToIngestionService
+
+__all__ = ["DevToClient", "DevToIngestionService"]
