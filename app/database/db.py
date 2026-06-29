@@ -40,7 +40,7 @@ def build_engine(database_url: str | None = None) -> Engine:
 	)
 
 
-engine: Engine | None = build_engine() if settings.database_url else None
+engine: Engine | None = None
 SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False, expire_on_commit=False)
 
 

@@ -1,3 +1,6 @@
-"""GitHub data fetching service."""
+"""Compatibility imports for the GitHub ingestion layer."""
 
-# TODO: Implement GitHub API client and normalization.
+from app.github.client import GitHubClient
+from app.github.service import GitHubIngestionService
+
+__all__ = ["GitHubClient", "GitHubIngestionService"]

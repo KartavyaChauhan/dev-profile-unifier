@@ -5,6 +5,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
 	github_token: str = ""
+	github_api_base_url: str = "https://api.github.com"
+	github_api_timeout_seconds: float = 10.0
+	github_api_max_retries: int = 3
+	github_api_backoff_seconds: float = 0.5
+	github_repo_page_limit: int = 10
+	github_org_page_limit: int = 5
 	gemini_api_key: str = ""
 	supabase_url: str = ""
 	supabase_key: str = ""
