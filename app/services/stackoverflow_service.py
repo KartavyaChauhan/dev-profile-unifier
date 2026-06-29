@@ -1,3 +1,6 @@
-"""Stack Overflow data fetching service."""
+"""Compatibility imports for the Stack Overflow ingestion layer."""
 
-# TODO: Implement Stack Overflow API client and normalization.
+from app.stackoverflow.client import StackOverflowClient
+from app.stackoverflow.service import StackOverflowIngestionService
+
+__all__ = ["StackOverflowClient", "StackOverflowIngestionService"]

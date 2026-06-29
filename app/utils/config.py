@@ -11,6 +11,13 @@ class Settings(BaseSettings):
 	github_api_backoff_seconds: float = 0.5
 	github_repo_page_limit: int = 10
 	github_org_page_limit: int = 5
+	stackoverflow_api_key: str = ""
+	stackoverflow_base_url: str = "https://api.stackexchange.com/2.3"
+	stackoverflow_site: str = "stackoverflow"
+	stackoverflow_api_timeout_seconds: float = 10.0
+	stackoverflow_api_max_retries: int = 3
+	stackoverflow_api_backoff_seconds: float = 0.5
+	stackoverflow_activity_page_size: int = 20
 	gemini_api_key: str = ""
 	supabase_url: str = ""
 	supabase_key: str = ""
