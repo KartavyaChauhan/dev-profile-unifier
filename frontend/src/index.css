@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 24% 96%;
+    --foreground: 190 43% 9%;
+    --card: 45 25% 99%;
+    --card-foreground: 190 43% 10%;
+    --popover: 45 25% 99%;
+    --popover-foreground: 190 43% 10%;
+    --primary: 178 63% 37%;
+    --primary-foreground: 42 35% 96%;
+    --secondary: 194 25% 88%;
+    --secondary-foreground: 190 43% 10%;
+    --muted: 197 24% 90%;
+    --muted-foreground: 191 18% 37%;
+    --accent: 22 88% 66%;
+    --accent-foreground: 190 43% 10%;
+    --destructive: 353 70% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 188 20% 80%;
+    --input: 188 20% 80%;
+    --ring: 178 63% 37%;
+    --sidebar: 194 37% 13%;
+    --sidebar-foreground: 180 12% 92%;
+    --sidebar-border: 191 31% 24%;
+    --sidebar-accent: 183 35% 22%;
+    --sidebar-accent-foreground: 180 12% 96%;
+    --radius: 0.85rem;
+    --chart-grid: hsl(188 20% 80% / 0.4);
+  }
+
+  .dark {
+    --background: 197 42% 6%;
+    --foreground: 180 14% 94%;
+    --card: 195 36% 9%;
+    --card-foreground: 180 14% 94%;
+    --popover: 195 36% 9%;
+    --popover-foreground: 180 14% 94%;
+    --primary: 174 66% 49%;
+    --primary-foreground: 197 42% 8%;
+    --secondary: 191 29% 17%;
+    --secondary-foreground: 180 14% 94%;
+    --muted: 191 30% 13%;
+    --muted-foreground: 185 13% 67%;
+    --accent: 24 87% 59%;
+    --accent-foreground: 197 42% 8%;
+    --destructive: 352 82% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 191 25% 20%;
+    --input: 191 25% 20%;
+    --ring: 174 66% 49%;
+    --sidebar: 198 47% 8%;
+    --sidebar-foreground: 180 10% 88%;
+    --sidebar-border: 191 30% 17%;
+    --sidebar-accent: 180 37% 15%;
+    --sidebar-accent-foreground: 174 68% 83%;
+    --chart-grid: hsl(191 25% 20% / 0.55);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Manrope", ui-sans-serif, system-ui;
+    background-image:
+      radial-gradient(circle at 15% 10%, hsl(var(--primary) / 0.2), transparent 30%),
+      radial-gradient(circle at 90% 5%, hsl(var(--accent) / 0.18), transparent 22%),
+      linear-gradient(165deg, hsl(var(--background)), hsl(var(--background)) 40%, hsl(var(--secondary) / 0.35));
+    min-height: 100vh;
+  }
+
+  code,
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
