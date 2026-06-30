@@ -29,6 +29,12 @@ class Settings(BaseSettings):
 	hackernews_api_backoff_seconds: float = 0.5
 	hackernews_activity_page_size: int = 30
 	gemini_api_key: str = ""
+	gemini_api_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+	gemini_model_name: str = "gemini-2.5-flash"
+	gemini_fallback_models: str = "gemini-flash-latest,gemini-2.5-flash-lite,gemini-flash-lite-latest,gemma-4-31b-it"
+	gemini_api_timeout_seconds: float = 12.0
+	gemini_api_max_retries: int = 2
+	gemini_api_backoff_seconds: float = 0.6
 	supabase_url: str = ""
 	supabase_key: str = ""
 	database_url: str = ""
