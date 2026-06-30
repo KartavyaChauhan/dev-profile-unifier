@@ -4,16 +4,16 @@ from __future__ import annotations
 
 
 class CanonicalBuilderError(Exception):
-	"""Base exception for canonical profile build/persist failures."""
+    """Base exception for canonical profile build/persist failures."""
 
 
 class EmptyProfilesError(CanonicalBuilderError):
-	"""Raised when the builder receives no profiles."""
+    """Raised when the builder receives no profiles."""
 
 
 class CanonicalProfileNotFoundError(CanonicalBuilderError):
-	"""Raised when one or more requested external profiles are missing."""
+    """Raised when one or more requested external profiles are missing."""
 
 
 class CanonicalLinkConflictError(CanonicalBuilderError):
-	"""Raised when profiles map to conflicting canonical people."""
+    """Raised when profiles map to conflicting canonical people."""

@@ -12,18 +12,18 @@ from app.entity_resolution.scorers.website import WebsiteScorer
 
 
 def default_scorers() -> list[ProfileScorer]:
-	"""Return scorer instances in a deterministic evaluation order."""
+    """Return scorer instances in a deterministic evaluation order."""
 
-	return [
-		GitHubLinkScorer(),
-		WebsiteScorer(),
-		UsernameScorer(),
-		DisplayNameScorer(),
-		LocationScorer(),
-		CompanyScorer(),
-		BioScorer(),
-		TechStackScorer(),
-	]
+    return [
+        GitHubLinkScorer(),
+        WebsiteScorer(),
+        UsernameScorer(),
+        DisplayNameScorer(),
+        LocationScorer(),
+        CompanyScorer(),
+        BioScorer(),
+        TechStackScorer(),
+    ]
 
 
 __all__ = ["ProfileScorer", "default_scorers"]

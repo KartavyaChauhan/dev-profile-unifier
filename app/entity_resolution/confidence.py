@@ -11,15 +11,15 @@ MAX_CONFIDENCE = 100.0
 
 
 class ConfidenceEngine:
-	"""Aggregates signed signal scores into a bounded confidence decision."""
+    """Aggregates signed signal scores into a bounded confidence decision."""
 
-	def score(self, signals: list[SignalResult]) -> float:
-		raw_score = sum(signal.score for signal in signals)
-		return max(MIN_CONFIDENCE, min(MAX_CONFIDENCE, raw_score))
+    def score(self, signals: list[SignalResult]) -> float:
+        raw_score = sum(signal.score for signal in signals)
+        return max(MIN_CONFIDENCE, min(MAX_CONFIDENCE, raw_score))
 
-	def decide(self, confidence: float) -> ResolutionDecisionValue:
-		if confidence >= MATCH_THRESHOLD:
-			return ResolutionDecisionValue.MATCH
-		if confidence >= REVIEW_THRESHOLD:
-			return ResolutionDecisionValue.REVIEW
-		return ResolutionDecisionValue.NO_MATCH
+    def decide(self, confidence: float) -> ResolutionDecisionValue:
+        if confidence >= MATCH_THRESHOLD:
+            return ResolutionDecisionValue.MATCH
+        if confidence >= REVIEW_THRESHOLD:
+            return ResolutionDecisionValue.REVIEW
+        return ResolutionDecisionValue.NO_MATCH

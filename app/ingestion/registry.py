@@ -16,25 +16,25 @@ from app.stackoverflow.mapper import StackOverflowMapper
 
 
 def default_provider_pipelines() -> list[ProviderPipeline]:
-	"""Return all provider pipelines available in this application."""
+    """Return all provider pipelines available in this application."""
 
-	return [
-		ProviderPipeline(client=GitHubClient(), mapper=GitHubMapper()),
-		ProviderPipeline(client=StackOverflowClient(), mapper=StackOverflowMapper()),
-		ProviderPipeline(client=DevToClient(), mapper=DevToMapper()),
-		ProviderPipeline(client=HackerNewsClient(), mapper=HackerNewsMapper()),
-	]
+    return [
+        ProviderPipeline(client=GitHubClient(), mapper=GitHubMapper()),
+        ProviderPipeline(client=StackOverflowClient(), mapper=StackOverflowMapper()),
+        ProviderPipeline(client=DevToClient(), mapper=DevToMapper()),
+        ProviderPipeline(client=HackerNewsClient(), mapper=HackerNewsMapper()),
+    ]
 
 
 def build_default_ingestion_orchestrator(
-	*,
-	repository: IngestionRepository | None = None,
-	session_factory: SessionFactory | None = None,
+    *,
+    repository: IngestionRepository | None = None,
+    session_factory: SessionFactory | None = None,
 ) -> IngestionOrchestrator:
-	"""Build an orchestrator registered with every implemented provider."""
+    """Build an orchestrator registered with every implemented provider."""
 
-	return IngestionOrchestrator(
-		providers=default_provider_pipelines(),
-		repository=repository,
-		session_factory=session_factory,
-	)
+    return IngestionOrchestrator(
+        providers=default_provider_pipelines(),
+        repository=repository,
+        session_factory=session_factory,
+    )
