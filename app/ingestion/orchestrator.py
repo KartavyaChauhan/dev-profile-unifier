@@ -153,6 +153,7 @@ class IngestionOrchestrator:
 			)
 		except Exception as exc:
 			duration_ms = self._duration_ms(start)
+			failure_type, retryable = self._classify_failure(exc)
 			error_message = self._error_message(exc)
 			logger.exception(
 				"provider_ingestion_failed",
@@ -173,6 +174,10 @@ class IngestionOrchestrator:
 				status="failed",
 				duration_ms=duration_ms,
 				error_message=error_message,
+				error_class=exc.__class__.__name__,
+				error_status_code=self._status_code(exc),
+				failure_type=failure_type,
+				retryable=retryable,
 			)
 
 	def ingest_all(
@@ -281,6 +286,31 @@ class IngestionOrchestrator:
 
 	def _error_message(self, exc: Exception) -> str:
 		return f"{exc.__class__.__name__}: {exc}"
+
+	def _status_code(self, exc: Exception) -> int | None:
+		value = getattr(exc, "status_code", None)
+		return value if isinstance(value, int) else None
+
+	def _classify_failure(self, exc: Exception) -> tuple[str, bool]:
+		name = exc.__class__.__name__
+		status_code = self._status_code(exc)
+
+		if name.endswith("UserNotFoundError"):
+			return "permanent", False
+		if name.endswith("ConfigurationError"):
+			return "permanent", False
+		if name.endswith("RateLimitError"):
+			return "temporary", True
+		if name.endswith("RequestError"):
+			return "temporary", True
+		if name.endswith("APIError"):
+			if status_code == 404:
+				return "permanent", False
+			if status_code in {408, 429, 500, 502, 503, 504}:
+				return "temporary", True
+			return "permanent", False
+
+		return "temporary", True
 
 	def _log_success(
 		self,

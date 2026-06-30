@@ -97,3 +97,7 @@ class IngestionResult(BaseModel):
 	profile_updated: bool = False
 	duration_ms: float
 	error_message: str | None = None
+	error_class: str | None = None
+	error_status_code: int | None = None
+	failure_type: str | None = None
+	retryable: bool | None = None

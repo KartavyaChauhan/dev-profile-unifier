@@ -191,10 +191,37 @@ class HackerNewsClient(ProviderClient):
 	def _parse_body(self, response: httpx.Response) -> dict[str, Any] | list[Any]:
 		if not response.content:
 			return {}
-		parsed = response.json()
+
+		content_type = response.headers.get("content-type", "")
+		if not self._is_json_content_type(content_type):
+			raise HackerNewsAPIError(
+				"Hacker News returned a non-JSON response.",
+				status_code=response.status_code,
+				response_body={
+					"content_type": content_type,
+					"body_preview": response.text[:500],
+				},
+			)
+
+		try:
+			parsed = response.json()
+		except ValueError as exc:
+			raise HackerNewsAPIError(
+				"Hacker News returned invalid JSON.",
+				status_code=response.status_code,
+				response_body={
+					"content_type": content_type,
+					"body_preview": response.text[:500],
+				},
+			) from exc
+
 		if isinstance(parsed, (dict, list)):
 			return parsed
 		return {"value": parsed}
+
+	def _is_json_content_type(self, content_type: str) -> bool:
+		normalized = content_type.lower()
+		return "application/json" in normalized or "+json" in normalized
 
 	def _is_retryable_status(self, status_code: int | None) -> bool:
 		return status_code in {408, 429, 500, 502, 503, 504}
