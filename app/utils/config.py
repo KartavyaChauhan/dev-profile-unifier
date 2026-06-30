@@ -23,6 +23,11 @@ class Settings(BaseSettings):
 	devto_api_max_retries: int = 3
 	devto_api_backoff_seconds: float = 0.5
 	devto_articles_page_size: int = 30
+	hackernews_base_url: str = "https://hn.algolia.com/api/v1"
+	hackernews_api_timeout_seconds: float = 10.0
+	hackernews_api_max_retries: int = 3
+	hackernews_api_backoff_seconds: float = 0.5
+	hackernews_activity_page_size: int = 30
 	gemini_api_key: str = ""
 	supabase_url: str = ""
 	supabase_key: str = ""
