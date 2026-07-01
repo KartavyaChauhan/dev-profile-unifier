@@ -19,7 +19,7 @@ const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
 export const http = axios.create({
   baseURL: apiBaseUrl,
-  timeout: 15_000,
+  timeout: 60_000,
 });
 
 http.interceptors.request.use((config) => {
